@@ -1,0 +1,17 @@
+EXPLAIN QUERY PLAN
+SELECT * FROM Student;
+
+EXPLAIN QUERY PLAN
+SELECT * FROM Student WHERE marks > 80;
+
+EXPLAIN QUERY PLAN
+SELECT * FROM Student WHERE name = 'Arun';
+
+EXPLAIN QUERY PLAN
+SELECT Student.name, Marks.subject, Marks.mark
+FROM Student
+INNER JOIN Marks
+ON Student.id = Marks.student_id;
+
+EXPLAIN QUERY PLAN
+SELECT AVG(marks) FROM Student;
