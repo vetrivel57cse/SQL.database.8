@@ -1,0 +1,28 @@
+CREATE TABLE Student (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    marks REAL
+);
+
+CREATE TABLE Marks (
+    student_id INTEGER,
+    subject TEXT,
+    mark INTEGER,
+    FOREIGN KEY (student_id) REFERENCES Student(id)
+);
+
+INSERT INTO Student VALUES
+(1, 'Arun', 85),
+(2, 'Bala', 75),
+(3, 'Kumar', 90),
+(4, 'Ravi', 65),
+(5, 'Priya', 95);
+
+INSERT INTO Marks VALUES
+(1, 'Java', 85),
+(2, 'Python', 75),
+(3, 'SQL', 90),
+(4, 'Java', 65),
+(5, 'Python', 95);
+
+CREATE INDEX idx_student_name ON Student(name);
